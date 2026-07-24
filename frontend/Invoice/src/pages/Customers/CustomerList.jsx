@@ -1,0 +1,44 @@
+import { useEffect } from "react";
+import { useDispatch, useSelector } from "react-redux";
+import { setCustomers, setLoading } from "../../redux/customerSlice";
+import { getCustomers } from "../../services/customerService";
+
+export default function CustomerList() {
+  const dispatch = useDispatch();
+
+  const customers = useSelector((state) => state.customer.customers);
+
+  useEffect(() => {
+    loadCustomers();
+  }, []);
+
+  const loadCustomers = async () => {
+    try {
+      dispatch(setLoading(true));
+
+      const response = await getCustomers();
+
+      dispatch(setCustomers(response.data.results || response.data));
+    } catch (error) {
+      console.log(error);
+    }
+  };
+
+  return (
+    <div>
+      <h1 className="text-3xl font-bold">Customers</h1>
+
+      <table>
+        <tbody>
+          {customers.map((customer) => (
+            <tr key={customer.id}>
+              <td>{customer.name}</td>
+
+              <td>{customer.phone}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
