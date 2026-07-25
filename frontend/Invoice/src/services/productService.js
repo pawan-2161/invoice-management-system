@@ -1,6 +1,6 @@
 import api from "./api";
 
-const BASE_URL = "/products";
+const BASE_URL = "/products/";
 
 // Get All Products
 export const getProducts = (params = {}) => {
@@ -14,15 +14,15 @@ export const getProduct = (id) => {
 
 // Create Product
 export const createProduct = (data) => {
-    return api.post(BASE_URL, data);
+    return api.post("/products/", data);
 };
 
 // Update Product
 export const updateProduct = (id, data) => {
-    return api.put(`${BASE_URL}/${id}/`, data);
+    return api.put(`/products/${id}/`, data);
 };
 
 // Delete Product
 export const deleteProduct = (id) => {
-    return api.delete(`${BASE_URL}/${id}/`);
+    return api.delete(`/products/${id}/`);
 };

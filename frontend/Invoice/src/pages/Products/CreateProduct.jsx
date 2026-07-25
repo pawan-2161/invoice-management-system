@@ -1,12 +1,12 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { toast } from "react-hot-toast";
-
 import { createProduct } from "../../services/productService";
 
 const CreateProduct = () => {
   const navigate = useNavigate();
   const [loading, setLoading] = useState(false);
+
   const [formData, setFormData] = useState({
     name: "",
     sku: "",
@@ -15,9 +15,10 @@ const CreateProduct = () => {
     cost_price: "",
     stock: "",
     description: "",
-    image: null,
+    image: "",
     is_active: true,
   });
+
   const handleSubmit = async (e) => {
     e.preventDefault();
 
@@ -36,8 +37,14 @@ const CreateProduct = () => {
 
       const data = new FormData();
 
-      Object.keys(formData).forEach((key) => {
-        data.append(key, formData[key]);
+      Object.entries(formData).forEach(([key, value]) => {
+        if (key === "image") {
+          if (value instanceof File) {
+            data.append("image", value);
+          }
+        } else if (value !== null && value !== "") {
+          data.append(key, value);
+        }
       });
 
       await createProduct(data);
@@ -47,33 +54,62 @@ const CreateProduct = () => {
       navigate("/products");
     } catch (error) {
       console.error(error);
-
       toast.error("Something went wrong!");
     } finally {
       setLoading(false);
     }
   };
 
-  return;
-  <div>
-    return (
-    <div className="p-6">
+  return (
+    <div className="p-6 max-w-3xl mx-auto">
       <h1 className="text-3xl font-bold mb-6">Create Product</h1>
 
-      <form onSubmit={handleSubmit}>
-        {/* Product form fields go here */}
+      <form onSubmit={handleSubmit} className="space-y-5">
+        <input
+          type="text"
+          placeholder="Product Name"
+          className="w-full border rounded-lg p-3"
+          value={formData.name}
+          onChange={(e) =>
+            setFormData({
+              ...formData,
+              name: e.target.value,
+            })
+          }
+        />
+
+        <input
+          type="number"
+          placeholder="Selling Price"
+          className="w-full border rounded-lg p-3"
+          value={formData.selling_price}
+          onChange={(e) =>
+            setFormData({
+              ...formData,
+              selling_price: e.target.value,
+            })
+          }
+        />
+        <input
+          type="file"
+          onChange={(e) =>
+            setFormData({
+              ...formData,
+              image: e.target.files[0],
+            })
+          }
+        />
 
         <button
           type="submit"
           disabled={loading}
-          className="bg-blue-600 text-white px-5 py-2 rounded-lg"
+          className="bg-blue-600 text-white px-6 py-3 rounded-lg"
         >
           {loading ? "Saving..." : "Create Product"}
         </button>
       </form>
     </div>
-    );
-  </div>;
+  );
 };
 
 export default CreateProduct;

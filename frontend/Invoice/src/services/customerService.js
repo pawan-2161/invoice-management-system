@@ -1,28 +1,18 @@
-import api from "./api";
+import api from "./axios";
 
 const BASE_URL = "/customers";
 
-// Get All Customers
-export const getCustomers = (params = {}) => {
-    return api.get(BASE_URL, { params });
-};
+export const getCustomers = (params = {}) =>
+    api.get(`${BASE_URL}/`, { params });
 
-// Get Single Customer
-export const getCustomer = (id) => {
-    return api.get(`${BASE_URL}/${id}/`);
-};
+export const getCustomer = (id) =>
+    api.get(`${BASE_URL}/${id}/`);
 
-// Create Customer
-export const createCustomer = (data) => {
-    return api.post(BASE_URL, data);
-};
+export const createCustomer = (data) =>
+    api.post(`${BASE_URL}/create/`, data);
 
-// Update Customer
-export const updateCustomer = (id, data) => {
-    return api.put(`${BASE_URL}/${id}/`, data);
-};
+export const updateCustomer = (id, data) =>
+    api.put(`${BASE_URL}/${id}/update/`, data);
 
-// Delete Customer
-export const deleteCustomer = (id) => {
-    return api.delete(`${BASE_URL}/${id}/`);
-};
+export const deleteCustomer = (id) =>
+    api.delete(`${BASE_URL}/${id}/delete/`);

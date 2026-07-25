@@ -1,11 +1,13 @@
 import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
+import { useNavigate } from "react-router-dom";
 
 import { setProducts, setLoading, setError } from "../../redux/productSlice";
 
 import { getProducts } from "../../services/productService";
 
 export default function ProductList() {
+  const navigate = useNavigate();
   const dispatch = useDispatch();
 
   const [search, setSearch] = useState("");
@@ -47,7 +49,10 @@ export default function ProductList() {
           className="border rounded-lg p-2 w-80"
         />
 
-        <button className="bg-blue-600 text-white px-5 py-2 rounded-lg">
+        <button
+          onClick={() => navigate("/products/create")}
+          className="bg-blue-600 text-white px-5 py-2 rounded-lg"
+        >
           + Add Product
         </button>
       </div>

@@ -81,17 +81,17 @@ class ProductViewSet(viewsets.ModelViewSet):
 
         )
     
-def perform_create(self, serializer):
-    company = self.request.user.companies.first()
+    def perform_create(self, serializer):
+        company = self.request.user.companies.first()
 
-    if company is None:
-        raise ValidationError("No company assigned to this user.")
+        if company is None:
+            raise ValidationError("No company assigned to this user.")
 
-    serializer.save(company=company)
+        serializer.save(company=company)
 
-    def perform_destroy(self, instance):
+        def perform_destroy(self, instance):
 
-        instance.is_deleted=True
+            instance.is_deleted=True
 
-        instance.save()
+            instance.save()
 

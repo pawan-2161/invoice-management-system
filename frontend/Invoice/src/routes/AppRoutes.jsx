@@ -12,6 +12,7 @@ import InvoiceList from "../pages/Invoices/InvoiceList";
 import CreateInvoice from "../pages/Invoices/CreateInvoice";
 import CustomerList from "../pages/Customers/CustomerList";
 import ProductList from "../pages/Products/ProductList";
+import CreateProduct from "../pages/Products/CreateProduct";
 
 export default function AppRoutes() {
   return (
@@ -52,6 +53,8 @@ export default function AppRoutes() {
         <Route path="customers" element={<CustomerList />} />
 
         <Route path="products" element={<ProductList />} />
+
+        <Route path="/products/create" element={<CreateProduct />} />
       </Route>
     </Routes>
   );

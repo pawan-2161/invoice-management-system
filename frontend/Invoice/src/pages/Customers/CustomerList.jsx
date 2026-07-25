@@ -15,6 +15,7 @@ export default function CustomerList() {
   const loadCustomers = async () => {
     try {
       dispatch(setLoading(true));
+      const [search, setSearch] = useState("");
 
       const response = await getCustomers();
 
@@ -27,7 +28,13 @@ export default function CustomerList() {
   return (
     <div>
       <h1 className="text-3xl font-bold">Customers</h1>
-
+      <input
+        type="text"
+        value={search}
+        onChange={(e) => setSearch(e.target.value)}
+        placeholder="Search Customer..."
+        className="border rounded-lg p-2 w-80"
+      />
       <table>
         <tbody>
           {customers.map((customer) => (
